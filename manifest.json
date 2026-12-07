@@ -1,7 +1,7 @@
 {
   "name": "LedMsg - Cartel LED",
   "short_name": "LedMsg",
-  "description": "Cartel luminoso LED desplazable de una línea a pantalla completa.",
+  "description": "Cartel luminoso LED desplazable de una línea a pantalla completa horizontal.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -34,6 +34,7 @@
 
     #app-container {
       width: 100%;
+      max-width: 100vw;
       height: 100dvh;
       background-color: #000000;
       display: flex;
@@ -44,12 +45,16 @@
       overflow: hidden;
     }
 
+    /* Barra superior adaptable */
     header {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
+      position: relative;
+      z-index: 30;
     }
 
     #logo-btn {
@@ -62,6 +67,8 @@
       padding: 5px 10px;
       color: #ffffff;
       cursor: pointer;
+      min-width: 0;
+      transition: border-color 0.15s, background 0.15s;
     }
 
     #logo-btn:active {
@@ -73,6 +80,7 @@
       display: grid;
       grid-template-columns: repeat(3, 5px);
       gap: 2px;
+      flex-shrink: 0;
     }
 
     .logo-dots span {
@@ -87,21 +95,125 @@
       font-weight: 800;
       font-size: clamp(14px, 2.2vh, 17px);
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .logo-help-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: #27272a;
-      color: #d4d4d8;
+      color: #e4e4e7;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
+      flex-shrink: 0;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    #btn-install {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: #ff2a2a;
+      border: 1px solid #fca5a5;
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #btn-install.visible {
+      display: inline-flex;
+    }
+
+    #btn-install:active {
+      transform: scale(0.97);
+    }
+
+    #btn-menu {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: #0d0d10;
+      border: 1px solid #27272a;
+      color: #e4e4e7;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #btn-menu:active {
+      background: #18181b;
+      border-color: #52525b;
+    }
+
+    /* Menú desplegable de opciones y copias de seguridad */
+    #options-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 215px;
+      background: #111115;
+      border: 1px solid #2e2e36;
+      border-radius: 11px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.95);
+      z-index: 50;
+    }
+
+    #options-dropdown.open {
+      display: flex;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      padding: 9px 10px;
+      color: #e4e4e7;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dropdown-item:hover, .dropdown-item:active {
+      background: #1f1f26;
+      color: #ffffff;
+    }
+
+    .dropdown-sep {
+      height: 1px;
+      background: #27272a;
+      margin: 2px 4px;
+    }
+
+    /* Contenedor del cartel LED */
     #led-stage {
       position: relative;
       flex: 1 1 auto;
@@ -123,7 +235,9 @@
       touch-action: none;
     }
 
+    /* Panel de controles compacto sin scroll */
     #controls-panel {
+      width: 100%;
       flex-shrink: 0;
       background-color: #09090b;
       border: 1px solid #1f1f23;
@@ -138,6 +252,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      width: 100%;
     }
 
     #msg-input {
@@ -169,6 +284,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .btn-clear:active {
@@ -181,6 +297,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      width: 100%;
     }
 
     .color-swatches {
@@ -213,18 +330,21 @@
       background: #000000;
       padding: 1px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .sliders-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(6px, 1.2vh, 10px) clamp(10px, 2.5vw, 16px);
+      width: 100%;
     }
 
     .control-cell {
       display: flex;
       flex-direction: column;
       gap: 3px;
+      min-width: 0;
     }
 
     .control-header {
@@ -287,7 +407,7 @@
       color: #ffffff;
     }
 
-    /* Pantalla completa siempre horizontal */
+    /* Modo pantalla completa siempre horizontal */
     body.fs-mode header,
     body.fs-mode #controls-panel {
       display: none !important;
@@ -323,12 +443,12 @@
       }
     }
 
-    /* Modal de instrucciones */
+    /* Modal de descripción e instrucciones */
     #help-modal {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
@@ -341,7 +461,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: #0d0d10;
       border: 1px solid #2e2e36;
       border-radius: 14px;
@@ -354,7 +474,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       border-bottom: 1px solid #1f1f23;
       padding-bottom: 8px;
     }
@@ -363,6 +483,13 @@
       font-size: 16px;
       font-weight: 800;
       color: #ffffff;
+    }
+
+    .modal-desc {
+      margin: 0 0 10px 0;
+      font-size: 12.5px;
+      color: #a1a1aa;
+      line-height: 1.4;
     }
 
     .modal-close {
@@ -416,7 +543,7 @@
 
   <div id="app-container">
     <header>
-      <button id="logo-btn" type="button" aria-label="Instrucciones de LedMsg">
+      <button id="logo-btn" type="button" aria-label="Descripción e instrucciones de LedMsg">
         <span class="logo-dots" aria-hidden="true">
           <span></span><span></span><span></span>
           <span></span><span></span><span></span>
@@ -424,6 +551,28 @@
         <span class="logo-title">LedMsg</span>
         <span class="logo-help-badge">?</span>
       </button>
+
+      <div class="header-actions">
+        <button id="btn-install" type="button" aria-label="Instalar aplicación">Instalar</button>
+        <button id="btn-menu" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Opciones">Opciones ▾</button>
+
+        <div id="options-dropdown" role="menu">
+          <button type="button" class="dropdown-item" id="opt-export" role="menuitem">
+            <span>Exportar copia (.json)</span>
+          </button>
+          <button type="button" class="dropdown-item" id="opt-import" role="menuitem">
+            <span>Importar copia (.json)</span>
+          </button>
+          <div class="dropdown-sep"></div>
+          <button type="button" class="dropdown-item" id="opt-reset" role="menuitem">
+            <span>Restablecer ajustes</span>
+          </button>
+          <button type="button" class="dropdown-item" id="opt-help" role="menuitem">
+            <span>Instrucciones de uso</span>
+          </button>
+        </div>
+        <input type="file" id="import-file-input" accept=".json,application/json" style="display:none">
+      </div>
     </header>
 
     <div id="led-stage" title="Doble clic o doble toque para pantalla completa horizontal">
@@ -488,30 +637,59 @@
     </section>
   </div>
 
-  <!-- Modal de Instrucciones Generales -->
+  <!-- Modal de Descripción e Instrucciones -->
   <div id="help-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
     <div class="modal-card">
       <div class="modal-header">
-        <span class="modal-title" id="modal-heading">Guía rápida • LedMsg</span>
+        <span class="modal-title" id="modal-heading">LedMsg • Cartel LED</span>
         <button type="button" id="modal-close-btn" class="modal-close">Cerrar</button>
       </div>
+      <p class="modal-desc">Simulador de panel luminoso LED desplazable de una línea sobre negro puro, diseñado para eventos, conciertos, recogidas y señalización móvil sin conexión.</p>
       <ul class="modal-list">
         <li><strong>Pantalla completa horizontal:</strong> Haz <strong>doble clic</strong> o <strong>doble toque</strong> sobre el panel LED para ocultar los controles y verlo siempre en apaisado. Repite el gesto para volver.</li>
         <li><strong>Pellizcar para zoom (Pinch-to-Zoom):</strong> En modo pantalla completa, pellizca con dos dedos sobre el cartel LED para ampliar o reducir el tamaño del texto en tiempo real.</li>
         <li><strong>Tamaño y Brillo LED:</strong> Reduce el tamaño de los diodos (hasta el 35%) para ver más letras a la vez y sube el brillo hasta el 200% para máxima intensidad luminosa.</li>
         <li><strong>Parpadeo:</strong> Pulsa el interruptor <strong>OFF/ON</strong> y ajusta la frecuencia del destello con su deslizador.</li>
-        <li><strong>Uso Offline e Instalación:</strong> Funciona sin conexión a internet y guarda tus ajustes automáticamente. Desde Chrome en Android pulsa <strong>⋮ → Instalar aplicación</strong>.</li>
+        <li><strong>Offline y Copias de Seguridad:</strong> Funciona 100 % sin internet guardando tus datos en local. Desde <strong>Opciones ▾</strong> puedes exportar o importar tu configuración en formato <code>.json</code>.</li>
       </ul>
     </div>
   </div>
 
   <script>
+    // Registro Offline-First y almacenamiento persistente en segundo plano (nunca bloquea UI)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persist().catch(() => {});
+        }
       });
     }
 
+    // Gestión de instalación PWA (beforeinstallprompt)
+    let deferredInstallPrompt = null;
+    const btnInstall = document.getElementById('btn-install');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      btnInstall.classList.add('visible');
+    });
+
+    btnInstall.addEventListener('click', () => {
+      if (!deferredInstallPrompt) return;
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      btnInstall.classList.remove('visible');
+      promptEvent.prompt().catch(() => {});
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      btnInstall.classList.remove('visible');
+    });
+
+    // Fuente matricial bitmap 10x16 determinista
     const GLYPHS = {
       ' ': [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
       'A': [0,0,56,108,198,198,198,254,198,198,198,198,198,0,0,0],
@@ -583,17 +761,18 @@
       '•': [0,0,0,0,0,56,124,124,56,0,0,0,0,0,0,0]
     };
 
-    const STORAGE_KEY = 'ledmsg_settings_v3';
-    const state = {
+    const STORAGE_KEY = 'ledmsg_settings_v5';
+    const DEFAULT_STATE = {
       text: 'BIENVENIDOS A LEDMSG ★ ',
       color: '#ff2a2a',
       scale: 100,
       brightness: 140,
       speed: 50,
       blink: false,
-      blinkSpeed: 4,
-      fullscreen: false
+      blinkSpeed: 4
     };
+
+    const state = Object.assign({}, DEFAULT_STATE, { fullscreen: false });
 
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -634,12 +813,15 @@
     const valSpeed = document.getElementById('val-speed');
     const valBlink = document.getElementById('val-blink');
 
-    msgInput.value = state.text;
-    colorPicker.value = state.color;
-    ctrlScale.value = Math.round(state.scale);
-    ctrlBrightness.value = state.brightness;
-    ctrlSpeed.value = state.speed;
-    ctrlBlinkSpeed.value = state.blinkSpeed;
+    function syncControlsWithState() {
+      msgInput.value = state.text;
+      colorPicker.value = state.color;
+      ctrlScale.value = Math.round(state.scale);
+      ctrlBrightness.value = state.brightness;
+      ctrlSpeed.value = state.speed;
+      ctrlBlinkSpeed.value = state.blinkSpeed;
+      updateUILabels();
+    }
 
     function updateUILabels() {
       const roundedScale = Math.round(state.scale);
@@ -654,7 +836,7 @@
         s.classList.toggle('active', s.dataset.color.toLowerCase() === state.color.toLowerCase());
       });
     }
-    updateUILabels();
+    syncControlsWithState();
 
     let messageColumns = [];
     function rebuildMessageMatrix() {
@@ -702,7 +884,6 @@
       if (isFs) {
         const vw = window.innerWidth || document.documentElement.clientWidth || 360;
         const vh = window.innerHeight || document.documentElement.clientHeight || 640;
-        // En pantalla completa siempre trabajamos en horizontal (largo x corto)
         return {
           w: Math.max(vw, vh),
           h: Math.min(vw, vh)
@@ -805,30 +986,31 @@
       return state.fullscreen || document.body.classList.contains('fs-mode');
     }
 
-    async function toggleFullscreen() {
+    // Handler 100 % síncrono primero, APIs de pantalla/orientación en segundo plano
+    function toggleFullscreen() {
       state.fullscreen = !isFullscreenActive();
       document.body.classList.toggle('fs-mode', state.fullscreen);
       rebuildSprites();
 
       if (state.fullscreen) {
+        showToast('Pellizca para zoom • Doble toque para salir');
         try {
           if (document.documentElement.requestFullscreen) {
-            await document.documentElement.requestFullscreen();
+            document.documentElement.requestFullscreen().catch(() => {});
           } else if (document.documentElement.webkitRequestFullscreen) {
             document.documentElement.webkitRequestFullscreen();
           }
           if (screen.orientation && screen.orientation.lock) {
-            await screen.orientation.lock('landscape').catch(() => {});
+            screen.orientation.lock('landscape').catch(() => {});
           }
         } catch (e) {}
-        showToast('Pellizca para zoom • Doble toque para salir');
       } else {
         try {
           if (screen.orientation && screen.orientation.unlock) {
             screen.orientation.unlock();
           }
           if (document.fullscreenElement || document.webkitFullscreenElement) {
-            if (document.exitFullscreen) await document.exitFullscreen();
+            if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
             else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
           }
         } catch (e) {}
@@ -846,9 +1028,7 @@
       }
     });
 
-    // =========================================================================
-    // GESTOS TÁCTILES NATIVOS PARA ANDROID: PINCH-TO-ZOOM + DOBLE TOQUE
-    // =========================================================================
+    // Gestos táctiles nativos para Android: Pinch-to-Zoom + Doble toque
     let isPinching = false;
     let pinchStartDist = 0;
     let pinchStartScale = 100;
@@ -951,7 +1131,6 @@
       isPinching = false;
     });
 
-    // Zoom con rueda / trackpad en escritorio
     stage.addEventListener('wheel', (e) => {
       if (!isFullscreenActive()) return;
       e.preventDefault();
@@ -966,7 +1145,7 @@
       }
     }, { passive: false });
 
-    // Eventos de controles
+    // Eventos de controles síncronos
     msgInput.addEventListener('input', (e) => {
       state.text = e.target.value;
       rebuildMessageMatrix();
@@ -1031,12 +1210,115 @@
       saveState();
     });
 
-    // Modal de instrucciones al pulsar el logotipo
+    // Menú desplegable de Opciones + Exportar / Importar JSON
+    const btnMenu = document.getElementById('btn-menu');
+    const optionsDropdown = document.getElementById('options-dropdown');
+    const optExport = document.getElementById('opt-export');
+    const optImport = document.getElementById('opt-import');
+    const optReset = document.getElementById('opt-reset');
+    const optHelp = document.getElementById('opt-help');
+    const importFileInput = document.getElementById('import-file-input');
+
+    function closeDropdown() {
+      optionsDropdown.classList.remove('open');
+      btnMenu.setAttribute('aria-expanded', 'false');
+    }
+
+    btnMenu.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !optionsDropdown.classList.contains('open');
+      optionsDropdown.classList.toggle('open', willOpen);
+      btnMenu.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!optionsDropdown.contains(e.target) && e.target !== btnMenu) {
+        closeDropdown();
+      }
+    });
+
+    optExport.addEventListener('click', () => {
+      closeDropdown();
+      const backup = {
+        app: 'LedMsg',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        settings: {
+          text: state.text,
+          color: state.color,
+          scale: Math.round(state.scale),
+          brightness: state.brightness,
+          speed: state.speed,
+          blink: state.blink,
+          blinkSpeed: state.blinkSpeed
+        }
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ledmsg_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Copia .json exportada');
+    });
+
+    optImport.addEventListener('click', () => {
+      closeDropdown();
+      importFileInput.value = '';
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(String(ev.target.result || '{}'));
+          const src = parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : parsed;
+          if (typeof src.text === 'string') state.text = src.text.slice(0, 160);
+          if (typeof src.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(src.color)) state.color = src.color;
+          if (typeof src.scale === 'number') state.scale = Math.max(35, Math.min(100, Math.round(src.scale)));
+          if (typeof src.brightness === 'number') state.brightness = Math.max(15, Math.min(200, Math.round(src.brightness)));
+          if (typeof src.speed === 'number') state.speed = Math.max(0, Math.min(100, Math.round(src.speed)));
+          if (typeof src.blink === 'boolean') state.blink = src.blink;
+          if (typeof src.blinkSpeed === 'number') state.blinkSpeed = Math.max(1, Math.min(10, Math.round(src.blinkSpeed)));
+
+          syncControlsWithState();
+          rebuildMessageMatrix();
+          rebuildSprites();
+          saveState();
+          showToast('Copia .json restaurada');
+        } catch (err) {
+          showToast('Archivo JSON no válido');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    optReset.addEventListener('click', () => {
+      closeDropdown();
+      Object.assign(state, DEFAULT_STATE);
+      syncControlsWithState();
+      rebuildMessageMatrix();
+      rebuildSprites();
+      saveState();
+      showToast('Ajustes restablecidos');
+    });
+
+    // Modal de descripción e instrucciones
     const logoBtn = document.getElementById('logo-btn');
     const helpModal = document.getElementById('help-modal');
     const modalCloseBtn = document.getElementById('modal-close-btn');
 
     logoBtn.addEventListener('click', () => helpModal.classList.add('open'));
+    optHelp.addEventListener('click', () => {
+      closeDropdown();
+      helpModal.classList.add('open');
+    });
     modalCloseBtn.addEventListener('click', () => helpModal.classList.remove('open'));
     helpModal.addEventListener('click', (e) => {
       if (e.target === helpModal) helpModal.classList.remove('open');
