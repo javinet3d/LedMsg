@@ -45,7 +45,7 @@
       overflow: hidden;
     }
 
-    /* Barra superior adaptable */
+    /* Cabecera adaptable */
     header {
       width: 100%;
       display: flex;
@@ -96,6 +96,8 @@
       font-size: clamp(14px, 2.2vh, 17px);
       letter-spacing: -0.02em;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .logo-help-badge {
@@ -164,7 +166,7 @@
       border-color: #52525b;
     }
 
-    /* Menú desplegable de opciones y copias de seguridad */
+    /* Menú desplegable de opciones */
     #options-dropdown {
       position: absolute;
       top: calc(100% + 6px);
@@ -761,7 +763,7 @@
       '•': [0,0,0,0,0,56,124,124,56,0,0,0,0,0,0,0]
     };
 
-    const STORAGE_KEY = 'ledmsg_settings_v5';
+    const STORAGE_KEY = 'ledmsg_settings_v6';
     const DEFAULT_STATE = {
       text: 'BIENVENIDOS A LEDMSG ★ ',
       color: '#ff2a2a',

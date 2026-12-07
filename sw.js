@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ledmsg-pwa-v6';
+const CACHE_NAME = 'ledmsg-pwa-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -59,9 +59,12 @@ self.addEventListener('fetch', (event) => {
         }
 
         const netRes = await updatePromise;
-        return netRes || new Response('<!doctype html><html><body style="background:#000;color:#fff">Sin conexión</body></html>', {
-          headers: { 'Content-Type': 'text/html; charset=utf-8' }
-        });
+        return (
+          netRes ||
+          new Response('<!doctype html><html><body style="background:#000;color:#fff">Sin conexión</body></html>', {
+            headers: { 'Content-Type': 'text/html; charset=utf-8' }
+          })
+        );
       })()
     );
     return;
